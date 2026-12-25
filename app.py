@@ -114,22 +114,22 @@ def load_data():
     grid = grid.merge(counts, how="left", on=["store_id", "order_date"])
     grid["order_count"] = grid["order_count"].fillna(0)
     
-grid["allocated_store_cost"] = np.where(
-    grid["order_count"] > 0,
-    2300 / grid["order_count"],
-    0
-)
-
-night = night.merge(
-    grid[["store_id", "order_date", "allocated_store_cost"]],
-    on=["store_id", "order_date"],
-    how="left"
-)
-
-cm.loc[
-    cm["hour_band"] == "Night",
-    "store_cost_per_order"
-] = night["allocated_store_cost"].values
+    grid["allocated_store_cost"] = np.where(
+        grid["order_count"] > 0,
+        2300 / grid["order_count"],
+        0
+    )
+    
+    night = night.merge(
+        grid[["store_id", "order_date", "allocated_store_cost"]],
+        on=["store_id", "order_date"],
+        how="left"
+    )
+    
+    cm.loc[
+        cm["hour_band"] == "Night",
+        "store_cost_per_order"
+    ] = night["allocated_store_cost"].values
 
     cm["contribution_margin"] = (
         cm["net_revenue"] - cm["variable_cost"] -
