@@ -183,7 +183,7 @@ except Exception as e:
     st.error(f"Could not load or process the challenge dataset: {e}")
     st.stop()
 
-st.title("🌙 Zippto Night Owl Analysis")
+st.title("Zippto Night Owl Analysis")
 st.caption("Night-time delivery performance, unit economics and experiment analysis | 28 Sep – 22 Nov 2026")
 
 cities = ["All cities"] + sorted(since["city"].dropna().unique())
